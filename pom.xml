@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>me.fishymc</groupId>
+    <artifactId>PlotsLone-1.21.4</artifactId>
+    <version>1.3.0</version>
+    <packaging>jar</packaging>
+
+    <name>PlotsLone</name>
+    <description>Advanced plot management system. Created by Fishy__MC and SamisMC!</description>
+
+    <properties>
+        <!-- MINECRAFT VERSION CHANGING! Please use the following to change PlotsLone version (If you wish) .. no this isnt ChatGPT -->
+        <!-- For 1.16.5: Use java 16, paper 1.16.5-R0.1-SNAPSHOT, api-version 1.16 -->
+        <!-- For 1.17.1: Use java 17, paper 1.17.1-R0.1-SNAPSHOT, api-version 1.17 -->
+        <!-- For 1.18.2: Use java 17, paper 1.18.2-R0.1-SNAPSHOT, api-version 1.18 -->
+        <!-- For 1.19.4: Use java 17, paper 1.19.4-R0.1-SNAPSHOT, api-version 1.19 -->
+        <!-- For 1.20.6: Use java 21, paper 1.20.6-R0.1-SNAPSHOT, api-version 1.20 -->
+        <!-- For 1.21.4: Use java 21, paper 1.21.4-R0.1-SNAPSHOT, api-version 1.21 -->
+
+        <java.version>21</java.version>
+        <minecraft.version>1.21.4</minecraft.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <defaultGoal>clean package</defaultGoal>
+        <finalName>${project.artifactId}-${project.version}</finalName>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.3</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <minimizeJar>false</minimizeJar>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>sk89q-repo</id>
+            <url>https://maven.enginehub.org/repo/</url>
+        </repository>
+    </repositories>
+    <dependencies>
+        <!-- Paper API  (1.21.4 native version) -->
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>1.21.4-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- WorldGuard dependency -->
+        <dependency>
+            <groupId>com.sk89q.worldguard</groupId>
+            <artifactId>worldguard-bukkit</artifactId>
+            <version>7.0.9</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- WorldEdit dependency -->
+        <dependency>
+            <groupId>com.sk89q.worldedit</groupId>
+            <artifactId>worldedit-bukkit</artifactId>
+            <version>7.3.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.10.1</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+</project>

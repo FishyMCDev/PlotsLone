@@ -1,0 +1,235 @@
+name: PlotsLone
+version: '1.3.0'
+main: me.fishymc.plotslone.PlotsLone
+api-version: '1.21'
+author: Fishy__MC, SamisMC
+description: Advanced plot management system with time-based ownership
+depend: [WorldGuard, WorldEdit]
+
+commands:
+  plotslone:
+    description: Main PlotsLone command
+    usage: /<command> help
+    aliases: [pl]
+
+permissions:
+  plotslone.*:
+    description: Access to all PlotsLone features
+    default: op
+    children:
+      plotslone.admin: true
+      plotslone.user: true
+      plotslone.bypass.*: true
+
+  plotslone.admin:
+    description: Access to all admin commands
+    default: op
+    children:
+      plotslone.command.setcurrency: true
+      plotslone.command.wand: true
+      plotslone.command.create: true
+      plotslone.command.select: true
+      plotslone.command.setprice: true
+      plotslone.command.sign: true
+      plotslone.command.remove: true
+      plotslone.command.takeownership: true
+      plotslone.command.setowner: true
+      plotslone.command.border.others: true
+      plotslone.command.debug: true
+      plotslone.bypass.info: true
+      plotslone.bypass.list: true
+
+  plotslone.user:
+    description: Access to all player commands
+    default: true
+    children:
+      plotslone.command.help: true
+      plotslone.command.version: true
+      plotslone.command.buy: true
+      plotslone.command.members: true
+      plotslone.command.disband: true
+      plotslone.command.info: true
+      plotslone.command.list: true
+      plotslone.command.border: true
+      plotslone.command.biome: true
+      plotslone.command.tp: true
+      plotslone.command.sethome: true
+      plotslone.command.home: true
+      plotslone.command.visitors: true
+      plotslone.command.rate: true
+      plotslone.command.topplots: true
+
+  plotslone.command.help:
+    description: View help menu
+    default: true
+
+  plotslone.command.version:
+    description: View plugin version info
+    default: true
+
+  plotslone.command.setcurrency:
+    description: Set the currency item for plots
+    default: op
+
+  plotslone.command.wand:
+    description: Get the selection wand
+    default: op
+
+  plotslone.command.create:
+    description: Create a new plot from selection
+    default: op
+
+  plotslone.command.select:
+    description: Select a plot for sign placement
+    default: op
+
+  plotslone.command.setprice:
+    description: Set the price of a plot
+    default: op
+
+  plotslone.command.sign:
+    description: Get a plot info sign
+    default: op
+
+  plotslone.command.remove:
+    description: Remove a plot permanently
+    default: op
+
+  plotslone.command.takeownership:
+    description: Remove ownership from a plot
+    default: op
+
+  plotslone.command.setowner:
+    description: Set a player as owner of a plot
+    default: op
+
+  plotslone.command.debug:
+    description: Toggle debug mode and view debug info
+    default: op
+
+  plotslone.command.buy:
+    description: Buy or extend a plot
+    default: true
+
+  plotslone.command.members:
+    description: Manage plot members
+    default: true
+
+  plotslone.command.disband:
+    description: Disband your owned plot
+    default: true
+
+  plotslone.command.info:
+    description: View information about a plot
+    default: true
+
+  plotslone.command.list:
+    description: List all plots
+    default: true
+
+  plotslone.command.border:
+    description: Toggle plot borders on/off
+    default: true
+
+  plotslone.command.border.others:
+    description: Toggle borders for specific plots (admin)
+    default: op
+
+  plotslone.command.biome:
+    description: Change your plot's biome
+    default: true
+
+  plotslone.command.tp:
+    description: Teleport to a plot
+    default: true
+
+  plotslone.command.sethome:
+    description: Set home location for your plot
+    default: true
+
+  plotslone.command.home:
+    description: Teleport to your plot's home location
+    default: true
+
+  plotslone.command.visitors:
+    description: View visitor statistics for a plot
+    default: true
+
+  plotslone.command.rate:
+    description: Rate a plot
+    default: true
+
+  plotslone.command.topplots:
+    description: View top rated plots
+    default: true
+
+  plotslone.bypass.*:
+    description: Bypass all restrictions
+    default: op
+    children:
+      plotslone.bypass.tp: true
+      plotslone.bypass.home: true
+      plotslone.bypass.access: true
+      plotslone.bypass.cooldown: true
+      plotslone.bypass.info: true
+      plotslone.bypass.list: true
+
+  plotslone.bypass.tp:
+    description: Use /pl tp even if disabled in config
+    default: op
+
+  plotslone.bypass.home:
+    description: Use /pl home even if disabled in config
+    default: op
+
+  plotslone.bypass.access:
+    description: Bypass plot access restrictions (tp to any plot)
+    default: op
+
+  plotslone.bypass.cooldown:
+    description: Bypass teleport and border toggle cooldowns
+    default: op
+
+  plotslone.bypass.info:
+    description: View info for any plot without restrictions
+    default: op
+
+  plotslone.bypass.list:
+    description: View full plot list without restrictions
+    default: op
+
+  plotslone.members.default:
+    description: Default member slots (4)
+    default: true
+
+  plotslone.members.5:
+    description: Allows 5 member slots
+    default: false
+
+  plotslone.members.6:
+    description: Allows 6 member slots
+    default: false
+
+  plotslone.members.7:
+    description: Allows 7 member slots
+    default: false
+
+  plotslone.members.8:
+    description: Allows 8 member slots
+    default: false
+
+  plotslone.members.10:
+    description: Allows 10 member slots
+    default: false
+
+  plotslone.members.15:
+    description: Allows 15 member slots
+    default: false
+
+  plotslone.members.20:
+    description: Allows 20 member slots
+    default: false
+
+  plotslone.members.unlimited:
+    description: Unlimited member slots
+    default: op
