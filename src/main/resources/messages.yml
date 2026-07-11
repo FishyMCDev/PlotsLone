@@ -1,0 +1,122 @@
+# PlotsLone Messages Config (Wouldnt recommend changing)
+# General Messages
+prefix: "&6&l[PlotsLone] &r"
+no-permission: "&cYou don't have permission to use this command!"
+player-only: "&cOnly players can use this command!"
+unknown-command: "&cUnknown command. Use /pl help for a list of commands."
+invalid-arguments: "&cInvalid arguments! Usage: {usage}"
+
+# Plot Creation
+currency-not-set: "&cYou must set a currency first using /pl setcurrency!"
+currency-set: "&aYour currency has been set to: &e{currency}"
+plot-exists: "&cA plot with that ID already exists!"
+incomplete-selection: "&cYou must make a complete selection first!"
+plot-created: "&aPlot &6{plot} &acreated successfully!"
+plot-create-failed: "&cFailed to create plot! This area may overlap with an existing WorldGuard region."
+set-price-reminder: "&7Don't forget to set a price with /pl setprice {plot} <price>"
+
+# Selection
+wand-given: "&aSelection wand added to your inventory!"
+pos1-set: "&aPosition 1 set to: &7{location}"
+pos2-set: "&aPosition 2 set to: &7{location}"
+selection-volume: "&7Selection volume: &e{volume} &7blocks"
+plot-selected: "&aSelected plot: &6{plot}"
+sign-placement-info: "&7You can now use /pl sign to place a plot sign."
+
+# Price & Currency
+price-set: "&aPrice for plot &6{plot} &aset to: &e{price}"
+price-negative: "&cPrice cannot be negative!"
+invalid-price: "&cInvalid price! Please enter a number."
+price-not-set: "&cThis plot's price has not been set yet!"
+no-currency-set: "&cThis plot has no currency set!"
+
+# Buying & Ownership
+not-enough-currency: "&cYou don't have enough currency!"
+currency-required: "&7Required: &e{amount} {currency}"
+plot-purchased: "&aYou have purchased plot: &6{plot}"
+purchase-duration: "&7Duration: &e{time} hours"
+time-added: "&aAdded &6{time} hours &ato plot: {plot}"
+new-expiration: "&7New expiration: &e{time}"
+max-time-reached: "&cThis plot has reached maximum time! ({max} hours)"
+already-owned-other: "&cThis plot is already owned by another player!"
+member-management-info: "&7Use &6/pl members {plot} &7to add members!"
+
+# Confirmation Messages
+buy-confirm-new: "&eAre you sure you want to buy plot &6{plot}&e?"
+buy-confirm-extend: "&eYou already own this plot!"
+buy-confirm-current: "&7Current time: &e{current}"
+buy-confirm-new-time: "&7New time will be: &e{new}"
+buy-confirm-price: "&7Price: &e{price} {currency}"
+buy-confirm-action: "&eRun &6/pl buy {plot} &eagain to confirm!"
+disband-confirm: "&eAre you sure you want to disband plot &6{plot}&e?"
+disband-warning: "&7This will remove your ownership and all members!"
+disband-refund: "&7Refund: &e{amount} {currency}"
+disband-action: "&eRun &6/pl disband {plot} confirm &eto proceed!"
+
+# Plot Management
+plot-removed: "&aPlot &6{plot} &ahas been removed!"
+ownership-removed: "&aRemoved ownership of plot &6{plot}"
+owner-set: "&aSet {player} as owner of plot &6{plot}"
+plot-disbanded: "&aPlot &6{plot} &ahas been disbanded!"
+refunded: "&aRefunded: &e{amount} {currency}"
+
+# Members
+must-be-owner: "&cYou must be the owner to manage members!"
+member-added: "&aAdded {player} as a member!"
+member-removed: "&aRemoved {player} from the plot!"
+cannot-add-self: "&cYou cannot add yourself as a member!"
+already-member: "&c{player} is already a member!"
+max-members-reached: "&cYou have reached the maximum number of members!"
+player-not-found: "&cPlayer not found: {player}"
+added-as-member: "&aYou have been added as a member to plot: {plot}"
+member-input-prompt: "&7Type the player name you want to add as a member:"
+member-input-cancel: "&7Type &ccancel &7to cancel."
+member-cancelled: "&7Cancelled member addition."
+
+# Signs
+sign-given: "&aPlot sign added to your inventory! Place it anywhere."
+no-plot-selected: "&cYou must select a plot first using /pl select <plotid>"
+sign-placed: "&aPlot sign placed for plot: {plot}"
+sign-removed: "&7Removed plot sign for: {plot}"
+
+# Borders
+border-enabled: "&aPlot borders enabled!"
+border-disabled: "&aPlot borders disabled!"
+border-enabled-plot: "&aBorder enabled for plot: &6{plot}"
+border-disabled-plot: "&aBorder disabled for plot: &6{plot}"
+border-cooldown: "&cPlease wait {seconds} seconds before toggling borders again!"
+
+# Biome
+biome-changed: "&aBiome changed to &6{biome} &afor plot: {plot}"
+biome-rejoin-notice: "&7You may need to rejoin for changes to fully appear."
+biome-changing: "&7Changing biome... This may take a moment."
+invalid-biome: "&cInvalid biome! Examples: PLAINS, DESERT, FOREST, TAIGA"
+must-be-owner-biome: "&cYou must be the owner to change the biome!"
+
+# Teleportation
+teleport-disabled: "&cTeleportation is disabled!"
+sethome-disabled: "&cSet home is disabled!"
+home-disabled: "&cHome teleportation is disabled!"
+teleporting: "&7Teleporting in {seconds} seconds... Don't move!"
+teleported: "&aTeleported to plot: &6{plot}"
+teleported-home: "&aTeleported to plot home: &6{plot}"
+teleport-cancelled: "&cTeleport cancelled! You moved!"
+home-set: "&aHome location set for plot: &6{plot}"
+no-home-set: "&cThis plot has no home location set!"
+home-set-instruction: "&7The owner can set one with: &6/pl sethome {plot}"
+must-be-inside-plot: "&cYou must be standing inside the plot to set home!"
+no-plot-access: "&cYou don't have access to this plot!"
+
+# Notifications
+plot-expired: "&cYour plot &6{plot} &chas expired and is now available for purchase!"
+plot-expired-offline: "&cYour plot &6{plot} &chas expired while you were offline!"
+plot-expiring-soon: "&eYour plot &6{plot} &ewill expire in &c{time}&e!"
+ownership-removed-admin: "&cYour ownership of plot &6{plot} &chas been removed by an administrator!"
+ownership-transferred: "&cYour ownership of plot &6{plot} &chas been transferred!"
+ownership-received: "&aYou have been set as the owner of plot &6{plot} &aby an administrator!"
+plot-removed-admin: "&cYour plot &6{plot} &chas been removed by an administrator!"
+
+# Errors
+plot-not-found: "&cPlot not found!"
+world-not-found: "&cWorld not found!"
+no-plots-created: "&7No plots have been created yet!"

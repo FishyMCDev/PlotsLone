@@ -1,0 +1,183 @@
+# PlotsLone Configuration 1.4.0
+# Created by Fishy and Samis :D
+
+
+#IMPORTANT: LICENSE KEY!!!!
+#You CANNOT load the plugin without the key, support at: https://discord.gg/YkbUNqaPTx
+license-key: "PUT-YOUR-KEY-HERE"
+
+
+# Debug Settings
+debug:
+  # Enable debug mode (shows detailed logs in console)
+  enabled: false
+
+  # Log WorldGuard region operations
+  log-worldguard: true
+
+  # Log plot purchases and sales
+  log-transactions: true
+
+  # Log permission updates
+  log-permissions: true
+
+  # Log visitor tracking
+  log-visitors: false
+
+  # Log plot ratings
+  log-ratings: false
+
+# Plot Settings
+plot:
+  # Default rental time in hours when purchasing plot
+  default-time: 24
+  
+  # Maximum time a plot can have (in hours)
+  max-time: 72
+  
+  # Default max member slots (can be overridden with permissions)
+  default-member-slots: 4
+
+  # Default PvP state for newly-created plots
+  default-pvp: false
+  
+  # Refund percentage when disbanding (0 = no refund, 100 = full refund)
+  # Calculated as: (remaining_hours / 24) * price * (refund-percentage / 100)
+  refund-percentage: 0
+
+# Currency Settings
+currency:
+  # Match exact item (including name, lore, enchants) or just material type. Useful for seasonal /custom item currency.
+  match-exact: false
+  
+  # Amount of currency items required per purchase
+  # Leave at 0 if you want the price to be solely from /plotslone setprice
+  # This is multiplied by the plot price
+  amount-per-purchase: 1
+
+# Vault Integration (Money-based pricing)
+vault:
+  # Enable money-based pricing via Vault
+  # Requires Vault plugin and an economy plugin (Essentials, CMI, etc.)
+  # To use money instead of items, use /pl setcurrency money and /pl setprice 1000
+  enabled: true
+
+# Teleportation Settings
+teleport:
+  # Enable /pl tp command
+  enable-tp: true
+  
+  # Teleport delay in seconds (Useful for preventing teleport escapes in PvP)
+  tp-delay: 5
+  
+  # Enable /pl sethome command
+  enable-sethome: true
+  
+  # Enable /pl home command
+  enable-home: true
+  
+  # Home teleport delay in seconds
+  home-delay: 5
+  
+  # Cancel teleport if player moves
+  cancel-on-move: true
+
+# Border Settings
+border:
+  # Cooldown between border toggles (in seconds)
+  toggle-cooldown: 30
+  
+  # Particle type for borders (VILLAGER_HAPPY default, cos it look green :O)
+  particle-type: VILLAGER_HAPPY
+  
+  # Particles per block on border (Reduce for less player lag)
+  particles-per-block: 2
+  
+  # Particle spawn interval in ticks (20 ticks = 1 second)
+  particle-interval: 10
+
+# Selection Wand
+wand:
+  # Material for selection wand
+  material: STICK
+  
+  # Wand display name
+  name: "&6&lPlotsLone Selection Wand"
+  
+  # Wand lore
+  lore:
+    - "&7Left-click to set position 1"
+    - "&7Right-click to set position 2"
+
+# Sign Settings
+sign:
+  # Auto-update signs every minute
+  auto-update: true
+  
+  # Sign format (use {owner}, {price}, {currency}, {time}) (Don't touch if you don't know what you're doing)
+  format:
+    line1: "&6&l[PlotsLone]"
+    line2-available: "&7Owner: &cNone"
+    line2-owned: "&7Owner: &a{owner}"
+    line3: "&7Price:"
+    line4-available: "&e{price} {currency}"
+    line4-owned: "&7Time: &b{time}"
+
+# Time Check Task
+time-check:
+  # How often to check plot expiration (in minutes)
+  check-interval: 1
+  
+  # Warn owner when time is low (in hours, 0 = disabled)
+  warn-at-hours: 2
+
+# GUI Settings
+gui:
+  # GUI title
+  title: "&6&lPlot Members"
+  
+  # Empty slot material (Don't change if you dont know what your doing)
+  empty-slot-material: LIME_STAINED_GLASS_PANE
+  
+  # Empty slot name
+  empty-slot-name: "&a&lAdd Member"
+  
+  # Filled slot shows player head with name (No configuration needed)
+  # Barrier material for locked slots (This is what the item barrier shows in the /plotslone member GUI)
+  barrier-material: BARRIER
+  barrier-name: "&c&lLocked Slot"
+  barrier-lore:
+    - "&7Purchase more member slots"
+    - "&7with permissions!"
+
+# Data Storage
+storage:
+  # Save interval in minutes (More or less CPU / data usage, less for faster data storage)
+  save-interval: 5
+  
+  # Data file type (JSON or YAML)
+  type: JSON
+
+# Protection Settings
+protection:
+  # Prevent mob griefing in plots (creepers, endermen, etc.)
+  prevent-mob-grief: true
+  
+  # Prevent PvE damage in plots (animals and other non-hostile mobs)
+  prevent-pve-damage: true
+  
+  # List of entities to prevent from griefing
+  mob-grief-entities:
+    - CREEPER
+    - ENDERMAN
+    - WITHER
+    - GHAST
+
+# Messages
+messages:
+  # Prefix for all messages (You can change colors with this)
+  prefix: "&6&l[PlotsLone] &r"
+  
+  # Use messages.yml for customization (False for default)
+  use-messages-file: true
+
